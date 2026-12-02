@@ -33,8 +33,25 @@ This is somewhat problematic for at least two reasons:
 
 We should allow for the set of trimmed characters to be user-customizable.
 
-This idea was previously briefly discussed in [proposal-string-left-right-trim#22](https://github.com/tc39/proposal-string-left-right-trim/issues/22),
-but dismissed there as out-of-scope for that proposal.
+## Use Cases
+
+Whitespace trimming is a very common operation when parsing a value from a string.
+All well-defined syntaxes for formats used for interchange are explicit about their definitions of whitespace,
+for example:
+- HTML: `\r`, `\n`, `\f`, `\t`, and space
+- JSON and XML: `\r`, `\n`, `\t`, and space
+- Java Properties: `\f`, `\t`, and space
+- YAML and TOML: `\t` and space
+
+When parsing these formats with JavaScript,
+using `.trim()` for string trimming is currently not possible.
+
+Beyond whitespace, strings that are processed in JavaScript
+often contain outer characters that need to be trimmed.
+This is needed for the normalization of string values,
+such as removing trailing slashes from a URL path, or, as requested in
+[proposal-string-left-right-trim#22](https://github.com/tc39/proposal-string-left-right-trim/issues/22),
+trimming a leading `?`.
 
 ## Customizable Trimming Elsewhere
 
