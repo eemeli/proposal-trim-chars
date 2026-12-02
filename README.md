@@ -70,18 +70,20 @@ At least the following languages' standard libraries allow for string trimming t
 
 ## Proposed Solution
 
-Add an optional _characters_ argument to the
+Add an optional _trimStrings_ argument to the
 [String.prototype.trim](https://tc39.es/ecma262/#sec-string.prototype.trim),
 [.trimStart](https://tc39.es/ecma262/#sec-string.prototype.trimstart), and
 [.trimEnd](https://tc39.es/ecma262/#sec-string.prototype.trimend) functions.
-If present, this would be required to be a String of characters
+If present, this would be required to be a non-String iterable of Strings
 that would be trimmed from the start and/or end of the string:
 
 ```js
-"\n\n foo".trim("\r\n"); // ' foo'
-"bar:: ".trimEnd(" :"); // 'bar'
+"\n\n foo".trim(["\r", "\n"]); // ' foo'
+"bar:: ".trimEnd([": "]); // 'bar:'
+"💙💚🧡💙".trimStart(["💙"]); // '💚🧡💙'
 
-"bar:: ".trimEnd([" ", ":"]); // TypeError
+"\n\n foo".trim([]); // "\n\n foo"
+"\n\n foo".trim("\r\n"); // TypeError
 ```
 
 ## Alternatives
@@ -91,13 +93,16 @@ but this is not very ergonomic. For example, compare:
 
 ```js
 jsonValue.replace(/^[\r\n\t ]+|[\r\n\t ]+$/g, "");
-jsonValue.trim("\r\n\t ");
+jsonValue.trim(["\r", "\n", "\t", " "]);
 ```
 
-The `.trim()` argument could accept an iterable of characters instead of a String,
-which would allow for e.g. `[" ", ":"]` to be used as a value.
-When iterating, we would then need to check that each value consists of a single code point,
-which seems like an unnecessary complication.
+The `.trim()` argument could accept a String,
+which would allow for e.g. `"\r\n\t "` to be used as a value
+instead of `["\r", "\n", "\t", " "]`.
+This would be potentially confusing for users who could presume that
+this would trim the exact sequence of characters only,
+as well as making it more challenging to trim emoji and other sequences
+that consist of more than one Unicode code point.
 
 Rather than adding an argument to the existing functions,
 we could add new String functions like
