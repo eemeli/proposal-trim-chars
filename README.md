@@ -1,7 +1,9 @@
 # Trim Specific Characters
 
-- Stage: **0**
+- Stage: **1**
 - Champion: [Eemeli Aro](https://github.com/eemeli)
+- Presentations:
+  - 2026.11: For Stage 1 or 2 ([slides](https://docs.google.com/presentation/d/1W81uPDm-GSq0we1wA3xnDYsR9kqV4-gVTn8VgB0tScg/edit))
 
 When processing String values from user input or otherwise,
 needing to trim the String of its outer whitespace or other characters is a very common need.
